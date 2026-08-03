@@ -69,3 +69,49 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
+// Auto-generate data-label attributes for mobile stacked card tables
+document.addEventListener('DOMContentLoaded', function() {
+    function processTable(table) {
+        const headers = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
+        if (headers.length === 0) return;
+        const rows = table.querySelectorAll('tbody tr');
+        rows.forEach(row => {
+            const cells = row.querySelectorAll('td');
+            cells.forEach((cell, index) => {
+                if (headers[index] && !cell.hasAttribute('data-label')) {
+                    cell.setAttribute('data-label', headers[index]);
+                }
+            });
+        });
+    }
+
+    // Process initially loaded tables
+    document.querySelectorAll('.custom-table, .report-table').forEach(processTable);
+
+    // MutationObserver to watch for dynamically loaded or modified tables
+    const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            mutation.addedNodes.forEach(function(node) {
+                if (node.nodeType === Node.ELEMENT_NODE) {
+                    if (node.classList && (node.classList.contains('custom-table') || node.classList.contains('report-table'))) {
+                        processTable(node);
+                    }
+                    node.querySelectorAll('.custom-table, .report-table').forEach(processTable);
+                }
+            });
+            if (mutation.target.nodeType === Node.ELEMENT_NODE && mutation.target.tagName === 'TBODY') {
+                const table = mutation.target.closest('.custom-table, .report-table');
+                if (table) {
+                    processTable(table);
+                }
+            }
+        });
+    });
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+});
+
+

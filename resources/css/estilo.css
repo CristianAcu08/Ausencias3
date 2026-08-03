@@ -2606,3 +2606,101 @@ a {
         padding: 1.25rem !important;
     }
 }
+
+/* Tablas responsivas tipo tarjeta en móviles */
+@media (max-width: 768px) {
+    /* Ocultar contenedor de tabla y bordes de scroll */
+    .table-container,
+    .table-responsive,
+    .report-table-wrapper {
+        border: none !important;
+        overflow: visible !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+
+    /* Convertir tabla en tarjetas apiladas */
+    .custom-table,
+    .report-table {
+        display: block;
+        width: 100%;
+    }
+
+    .custom-table thead,
+    .report-table thead {
+        display: none; /* Ocultar cabeceras */
+    }
+
+    .custom-table tbody,
+    .report-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .custom-table tr,
+    .report-table tr {
+        display: block;
+        background-color: var(--bg-glass) !important;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--border-radius-lg);
+        padding: 1rem 1.25rem;
+        margin-bottom: 1.25rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        transition: var(--transition-smooth);
+    }
+    
+    [data-theme="dark"] .custom-table tr,
+    [data-theme="dark"] .report-table tr {
+        background-color: var(--bg-secondary) !important;
+    }
+
+    .custom-table tr:hover,
+    .report-table tr:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .custom-table td,
+    .report-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 0.5rem;
+        border-bottom: 1px solid var(--border-subtle);
+        font-size: 0.88rem;
+        text-align: right;
+        min-height: 44px;
+        color: var(--text-primary);
+    }
+
+    /* Mostrar etiqueta de cabecera en celulares */
+    .custom-table td::before,
+    .report-table td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: var(--text-secondary);
+        font-family: var(--font-heading);
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        text-align: left;
+        letter-spacing: 0.05em;
+        margin-right: 1.5rem;
+    }
+
+    /* Separar la fila de acciones con una línea punteada y darle el texto ACCIONES en la izquierda */
+    .custom-table td:last-child,
+    .report-table td:last-child {
+        border-bottom: none;
+        border-top: 1px dashed var(--border-subtle);
+        margin-top: 0.5rem;
+        padding-top: 0.85rem;
+        justify-content: space-between;
+    }
+
+    /* Asegurar que las acciones queden bien alineadas a la derecha */
+    .custom-table .table-actions,
+    .report-table .table-actions {
+        justify-content: flex-end;
+    }
+}
