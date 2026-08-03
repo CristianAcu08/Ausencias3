@@ -28,3 +28,44 @@ document.addEventListener('click', function(e) {
         }
     }
 });
+
+// Mobile Sidebar Menu Toggler
+document.addEventListener('DOMContentLoaded', function() {
+    const btnHamburger = document.getElementById('btnHamburger');
+    const btnCloseSidebar = document.getElementById('btnCloseSidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    const appSidebar = document.getElementById('appSidebar');
+
+    if (btnHamburger && appSidebar && sidebarOverlay) {
+        // Abrir menú lateral
+        btnHamburger.addEventListener('click', function() {
+            appSidebar.classList.add('open');
+            sidebarOverlay.classList.add('active');
+        });
+
+        // Función para cerrar menú
+        function closeMenu() {
+            appSidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('active');
+        }
+
+        // Cerrar al hacer clic en el overlay
+        sidebarOverlay.addEventListener('click', closeMenu);
+
+        // Cerrar al hacer clic en el botón de cerrar interno
+        if (btnCloseSidebar) {
+            btnCloseSidebar.addEventListener('click', closeMenu);
+        }
+
+        // Cerrar al navegar en móviles (clic en un enlace del sidebar)
+        const navItems = appSidebar.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            item.addEventListener('click', function() {
+                if (window.innerWidth <= 991) {
+                    closeMenu();
+                }
+            });
+        });
+    }
+});
+

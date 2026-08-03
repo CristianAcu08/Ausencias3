@@ -2470,3 +2470,130 @@ a {
 .form-input-password {
     padding-right: 2.8rem;
 }
+
+/* ==========================================
+   RESPONSIVE DESIGN & HAMBURGER MENU
+   ========================================== */
+
+/* Botón hamburguesa en escritorio */
+.btn-hamburger {
+    display: none;
+}
+
+/* Botón cerrar sidebar en escritorio */
+.btn-close-sidebar {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    /* Ocultar barra lateral en móviles */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -280px; /* Fuera de la pantalla */
+        height: 100vh;
+        width: 280px;
+        z-index: 10000; /* Por encima de todo */
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar.open {
+        transform: translateX(280px); /* Deslizar hacia adentro */
+    }
+
+    /* Botón de cerrar dentro de la barra lateral (Móvil) */
+    .btn-close-sidebar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        cursor: pointer;
+        z-index: 10001;
+        transition: var(--transition-smooth);
+    }
+
+    .btn-close-sidebar:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Capa de fondo oscurecida (Overlay) */
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 9999; /* Por debajo de sidebar, arriba de contenido */
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+        opacity: 1;
+    }
+
+    /* Botón hamburguesa (Móvil) */
+    .btn-hamburger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: white;
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
+        width: 38px;
+        height: 38px;
+        color: var(--text-primary);
+        cursor: pointer;
+        transition: var(--transition-smooth);
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .btn-hamburger:hover {
+        background: var(--border-subtle);
+        color: var(--accent-primary);
+    }
+
+    /* Ajustes del contenedor principal y topbar en móviles */
+    .topbar {
+        padding: 0 1rem;
+        height: 60px;
+    }
+
+    .page-title h1 {
+        font-size: 1.25rem;
+    }
+
+    .view-container {
+        padding: 1rem;
+    }
+
+    /* Grillas y elementos del dashboard */
+    .dashboard-grid {
+        grid-template-columns: 1fr; /* Una columna en móvil */
+        gap: 1rem;
+    }
+
+    .kpi-card {
+        padding: 1.25rem;
+    }
+
+    /* Formularios modales responsive */
+    .modal-content {
+        padding: 1.5rem;
+        width: 92%;
+        margin: 0 auto;
+    }
+}

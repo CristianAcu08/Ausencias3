@@ -12,8 +12,13 @@
         @yield('content')
     @else
         <div class="app-container" style="display: flex;">
+            <!-- Sidebar Backdrop Overlay for Mobile -->
+            <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
             <!-- Sidebar -->
-            <aside class="sidebar">
+            <aside class="sidebar" id="appSidebar">
+                <!-- Close Button for Mobile Sidebar -->
+                <button type="button" class="btn-close-sidebar" id="btnCloseSidebar" aria-label="Cerrar menú">&times;</button>
                 <div class="sidebar-header" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.75rem; padding: 2rem 1rem;">
                     <img src="{{ asset('images/logo_colegio.jpg') }}" alt="Logo Colegial" style="width: 160px; height: auto; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); margin-bottom: 0.5rem; flex-shrink: 0;">
                     <div class="sidebar-title" style="display: flex; flex-direction: column; align-items: center;">
@@ -102,8 +107,13 @@
             <!-- Main Content Area -->
             <main class="main-content">
                 <header class="topbar">
-                    <div class="page-title">
-                        <h1>@yield('page-title')</h1>
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <button type="button" class="btn-hamburger" id="btnHamburger" aria-label="Abrir menú">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                        </button>
+                        <div class="page-title">
+                            <h1>@yield('page-title')</h1>
+                        </div>
                     </div>
                     <div class="topbar-actions">
                         <!-- Elementos de control removidos -->
