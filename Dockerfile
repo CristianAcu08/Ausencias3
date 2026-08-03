@@ -33,7 +33,7 @@ RUN apt-get update && apt-get install -y \
     libonig-dev \
     unzip \
     git \
-    && docker-php-ext-install pdo pdo_pgsql pdo_sqlite pgsql mbstring zip bcmath opcache \
+    && docker-php-ext-install pdo pdo_pgsql pgsql mbstring zip bcmath opcache \
     && a2enmod rewrite \
     && rm -rf /var/lib/apt/lists/*
 
