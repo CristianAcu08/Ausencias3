@@ -24,12 +24,22 @@ class DashboardController extends Controller
         $totalEstudiantes = Estudiante::where('estado', true)->count();
         $totalSecciones = Seccion::where('estado', true)->count();
 
-        // Estadísticas de Asistencia del Año Activo
-        $totalAsistencias = Asistencia::whereYear('fecha', $year)->count();
-        $presentes = Asistencia::whereYear('fecha', $year)->whereIn('estado_asistencia', ['Presente', 'P'])->count();
-        $ausentes = Asistencia::whereYear('fecha', $year)->whereIn('estado_asistencia', ['Ausente', 'A'])->count();
-        $tardias = Asistencia::whereYear('fecha', $year)->whereIn('estado_asistencia', ['Tarde', 'T', 'Tardía', 'Tardanza'])->count();
-        $justificados = Asistencia::whereYear('fecha', $year)->whereIn('estado_asistencia', ['Justificada', 'J'])->count();
+        // Estadísticas de Asistencia del Año Activo (1 sola consulta en vez de 5)
+        $stats = Asistencia::whereYear('fecha', $year)
+            ->selectRaw("
+                count(*) as total,
+                sum(case when estado_asistencia in ('Presente','P') then 1 else 0 end) as presentes,
+                sum(case when estado_asistencia in ('Ausente','A') then 1 else 0 end) as ausentes,
+                sum(case when estado_asistencia in ('Tarde','T','Tardía','Tardanza') then 1 else 0 end) as tardias,
+                sum(case when estado_asistencia in ('Justificada','J') then 1 else 0 end) as justificados
+            ")
+            ->first();
+
+        $totalAsistencias = (int) $stats->total;
+        $presentes = (int) $stats->presentes;
+        $ausentes = (int) $stats->ausentes;
+        $tardias = (int) $stats->tardias;
+        $justificados = (int) $stats->justificados;
 
         // Porcentaje global de asistencia (Presentes + Tardías + Justificados)
         $porcentajeAsistencia = $totalAsistencias > 0 
