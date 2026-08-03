@@ -19,7 +19,7 @@
 
         <!-- Botón Agregar Usuario -->
         <div>
-            <button type="button" class="btn btn-primary" id="btnOpenAddUserModal" style="font-weight: 600; padding: 0.5rem 1.25rem; border-radius: 8px; cursor: pointer; border: none; background-color: var(--accent-primary); color: white;">Crear Usuario</button>
+            <button type="button" class="btn btn-primary" id="btnOpenAddUserModal" style="font-weight: 600; padding: 0.5rem 1.25rem; border-radius: 8px; cursor: pointer; border: none; background-color: var(--accent-primary); color: white;">Agregar Usuario</button>
         </div>
     </div>
 

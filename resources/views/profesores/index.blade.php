@@ -23,7 +23,7 @@
         <!-- Botones -->
         <div style="display: flex; gap: 0.75rem;">
             <button type="button" class="btn btn-secondary" id="btnDownloadTemplate" style="font-weight: 600; padding: 0.5rem 1.25rem; border-radius: 8px; cursor: pointer; border: 1px solid var(--border-subtle); background: white; color: var(--text-secondary);">Plantilla Excel</button>
-            <button type="button" class="btn btn-primary" id="btnOpenAddTeacherModal" style="font-weight: 600; padding: 0.5rem 1.25rem; border-radius: 8px; cursor: pointer; border: none; background-color: var(--accent-primary); color: white;">Crear Profesor</button>
+            <button type="button" class="btn btn-primary" id="btnOpenAddTeacherModal" style="font-weight: 600; padding: 0.5rem 1.25rem; border-radius: 8px; cursor: pointer; border: none; background-color: var(--accent-primary); color: white;">Agregar Profesor</button>
         </div>
     </div>
 
