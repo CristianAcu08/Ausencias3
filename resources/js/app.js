@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // Auto-generate data-label attributes for mobile stacked card tables
-document.addEventListener('DOMContentLoaded', function() {
+function initResponsiveTables() {
     function processTable(table) {
         const headers = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
         if (headers.length === 0) return;
@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', function() {
         rows.forEach(row => {
             const cells = row.querySelectorAll('td');
             cells.forEach((cell, index) => {
-                if (headers[index] && !cell.hasAttribute('data-label')) {
+                if (headers[index] && !cell.hasAttribute('data-label') && !cell.hasAttribute('colspan')) {
                     cell.setAttribute('data-label', headers[index]);
                 }
             });
@@ -112,6 +112,13 @@ document.addEventListener('DOMContentLoaded', function() {
         childList: true,
         subtree: true
     });
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initResponsiveTables);
+} else {
+    initResponsiveTables();
+}
+
 
 

@@ -2608,7 +2608,7 @@ a {
 }
 
 /* Tablas responsivas tipo tarjeta en móviles */
-@media (max-width: 768px) {
+@media (max-width: 991px) {
     /* Ocultar contenedor de tabla y bordes de scroll */
     .table-container,
     .table-responsive,
@@ -2648,6 +2648,39 @@ a {
         margin-bottom: 1.25rem;
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
         transition: var(--transition-smooth);
+    }
+
+    /* Si la fila tiene un colspan (celda vacía / sin resultados), no aplicar diseño de tarjeta responsiva estándar */
+    .custom-table tr:has(td[colspan]),
+    .report-table tr:has(td[colspan]) {
+        border: 1px dashed var(--border-subtle) !important;
+        text-align: center;
+        padding: 2.5rem 1rem;
+        box-shadow: none;
+        background: transparent !important;
+    }
+    
+    [data-theme="dark"] .custom-table tr:has(td[colspan]),
+    [data-theme="dark"] .report-table tr:has(td[colspan]) {
+        background-color: transparent !important;
+    }
+
+    .custom-table tr:has(td[colspan]) td,
+    .report-table tr:has(td[colspan]) td {
+        display: block;
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        border: none;
+        padding: 0;
+        min-height: unset;
+        color: var(--text-muted);
+        font-style: italic;
+    }
+
+    .custom-table tr:has(td[colspan]) td::before,
+    .report-table tr:has(td[colspan]) td::before {
+        display: none !important; /* No mostrar etiqueta */
     }
     
     [data-theme="dark"] .custom-table tr,
