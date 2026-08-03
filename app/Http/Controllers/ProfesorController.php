@@ -33,7 +33,7 @@ class ProfesorController extends Controller
     {
         $request->validate([
             'cedula' => 'required|string|unique:usuarios,cedula',
-            'nombre_usuario' => 'required|string|max:100',
+            'nombre_usuario' => 'required|string|max:100|unique:usuarios,nombre_usuario',
             'correo' => 'required|email|unique:usuarios,correo',
             'telefono' => 'nullable|string|max:20',
         ]);
@@ -58,7 +58,7 @@ class ProfesorController extends Controller
 
         $request->validate([
             'cedula' => 'required|string|unique:usuarios,cedula,' . $id . ',id_usuario',
-            'nombre_usuario' => 'required|string|max:100',
+            'nombre_usuario' => 'required|string|max:100|unique:usuarios,nombre_usuario,' . $id . ',id_usuario',
             'correo' => 'required|email|unique:usuarios,correo,' . $id . ',id_usuario',
             'telefono' => 'nullable|string|max:20',
         ]);

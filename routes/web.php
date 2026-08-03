@@ -14,9 +14,17 @@ use App\Http\Controllers\ProfesorController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\ReporteController;
 
+use App\Http\Controllers\ForgotPasswordController;
+
 Route::get('/', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login']);
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+// Password Reset Routes
+Route::get('/password/reset', [ForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request');
+Route::post('/password/email', [ForgotPasswordController::class, 'sendResetLinkEmail'])->name('password.email');
+Route::get('/password/reset/{token}', [ForgotPasswordController::class, 'showResetForm'])->name('password.reset');
+Route::post('/password/reset', [ForgotPasswordController::class, 'resetPassword'])->name('password.update');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('auth')->name('dashboard');
 Route::get('/asistencia/secciones', [AsistenciaController::class, 'secciones'])->middleware('auth')->name('asistencia.secciones');

@@ -14,6 +14,12 @@
             <p>Ingresa tus credenciales para acceder</p>
         </div>
 
+        @if (session('status'))
+            <div style="background-color: rgba(16, 185, 129, 0.12); color: HSL(142, 71%, 45%); border: 1px solid HSL(142, 71%, 45%); border-radius: var(--radius); padding: 0.75rem; font-size: 0.85rem; margin-bottom: 1.5rem; font-weight: 500;">
+                {{ session('status') }}
+            </div>
+        @endif
+
         @if ($errors->any())
             <div style="background-color: var(--status-a-bg); color: var(--status-a); border: 1px solid var(--status-a); border-radius: var(--radius); padding: 0.75rem; font-size: 0.85rem; margin-bottom: 1.5rem; font-weight: 500;">
                 {{ $errors->first() }}
@@ -56,7 +62,11 @@
             <button type="submit" class="btn-login">Iniciar Sesión</button>
         </form>
 
-
+        <div style="text-align: center; margin-top: 1.5rem;">
+            <a href="{{ url('/password/reset') }}" style="font-size: 0.85rem; color: #2C4D73; font-weight: 600; text-decoration: none; transition: var(--transition-smooth);">
+                ¿Olvidaste tu contraseña?
+            </a>
+        </div>
     </div>
 </div>
 @endsection
