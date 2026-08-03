@@ -2439,3 +2439,34 @@ a {
     background: var(--border-subtle);
     margin: 1.25rem 0;
 }
+
+/* Password Visibility Toggle */
+.btn-toggle-password {
+    position: absolute;
+    right: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+    z-index: 5;
+}
+
+.btn-toggle-password:hover {
+    color: var(--accent-primary);
+}
+
+.input-password-container {
+    position: relative;
+    width: 100%;
+}
+
+.form-input-password {
+    padding-right: 2.8rem;
+}
