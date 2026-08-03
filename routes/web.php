@@ -1,0 +1,61 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LoginController;
+
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\AsistenciaController;
+
+use App\Http\Controllers\AsignacionController;
+use App\Http\Controllers\EstudianteController;
+use App\Http\Controllers\SeccionController;
+use App\Http\Controllers\ProfesorController;
+
+use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\ReporteController;
+
+Route::get('/', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [LoginController::class, 'login']);
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('auth')->name('dashboard');
+Route::get('/asistencia/secciones', [AsistenciaController::class, 'secciones'])->middleware('auth')->name('asistencia.secciones');
+Route::get('/asistencia/control/{id_asignacion}', [AsistenciaController::class, 'control'])->middleware('auth')->name('asistencia.control');
+
+Route::get('/asignaciones', [AsignacionController::class, 'index'])->middleware('auth')->name('asignaciones.index');
+Route::post('/asignaciones/toggle', [AsignacionController::class, 'toggle'])->middleware('auth')->name('asignaciones.toggle');
+
+Route::get('/estudiantes', [EstudianteController::class, 'index'])->middleware('auth')->name('estudiantes.index');
+Route::post('/estudiantes', [EstudianteController::class, 'store'])->middleware('auth')->name('estudiantes.store');
+Route::post('/estudiantes/update/{id}', [EstudianteController::class, 'update'])->middleware('auth')->name('estudiantes.update');
+Route::post('/estudiantes/deactivate/{id}', [EstudianteController::class, 'deactivate'])->middleware('auth')->name('estudiantes.deactivate');
+Route::post('/estudiantes/import', [EstudianteController::class, 'import'])->middleware('auth')->name('estudiantes.import');
+
+Route::get('/secciones', [SeccionController::class, 'index'])->middleware('auth')->name('secciones.index');
+Route::post('/secciones', [SeccionController::class, 'store'])->middleware('auth')->name('secciones.store');
+Route::post('/secciones/update/{id}', [SeccionController::class, 'update'])->middleware('auth')->name('secciones.update');
+Route::post('/secciones/deactivate/{id}', [SeccionController::class, 'deactivate'])->middleware('auth')->name('secciones.deactivate');
+Route::post('/secciones/import', [SeccionController::class, 'import'])->middleware('auth')->name('secciones.import');
+
+Route::get('/profesores', [ProfesorController::class, 'index'])->middleware('auth')->name('profesores.index');
+Route::post('/profesores', [ProfesorController::class, 'store'])->middleware('auth')->name('profesores.store');
+Route::post('/profesores/update/{id}', [ProfesorController::class, 'update'])->middleware('auth')->name('profesores.update');
+Route::post('/profesores/deactivate/{id}', [ProfesorController::class, 'deactivate'])->middleware('auth')->name('profesores.deactivate');
+Route::post('/profesores/import', [ProfesorController::class, 'import'])->middleware('auth')->name('profesores.import');
+
+Route::get('/usuarios', [UsuarioController::class, 'index'])->middleware('auth')->name('usuarios.index');
+Route::post('/usuarios', [UsuarioController::class, 'store'])->middleware('auth')->name('usuarios.store');
+Route::post('/usuarios/update/{id}', [UsuarioController::class, 'update'])->middleware('auth')->name('usuarios.update');
+Route::post('/usuarios/deactivate/{id}', [UsuarioController::class, 'deactivate'])->middleware('auth')->name('usuarios.deactivate');
+
+Route::get('/reportes', [ReporteController::class, 'index'])->middleware('auth')->name('reportes.index');
+Route::get('/reportes/data', [ReporteController::class, 'getData'])->middleware('auth')->name('reportes.data');
+
+Route::get('/asistencia/registrar/{id_asignacion}', [AsistenciaController::class, 'registrar'])->middleware('auth')->name('asistencia.registrar');
+Route::get('/asistencia/historial/{id_asignacion}', [AsistenciaController::class, 'getHistorial'])->middleware('auth')->name('asistencia.historial');
+Route::post('/asistencia/guardar', [AsistenciaController::class, 'guardar'])->middleware('auth')->name('asistencia.guardar');
+
+Route::get('/asistencia/justificaciones/{id_asignacion}', [AsistenciaController::class, 'justificaciones'])->middleware('auth')->name('asistencia.justificaciones');
+Route::get('/asistencia/justificaciones-datos/{id_asignacion}', [AsistenciaController::class, 'getJustificacionesDatos'])->middleware('auth')->name('asistencia.justificaciones_datos');
+Route::post('/asistencia/justificar', [AsistenciaController::class, 'justificar'])->middleware('auth')->name('asistencia.justificar');
+Route::post('/asistencia/injustificar', [AsistenciaController::class, 'injustificar'])->middleware('auth')->name('asistencia.injustificar');
