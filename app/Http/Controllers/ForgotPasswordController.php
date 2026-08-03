@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use App\Mail\RestablecerContrasenaMail;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Http;
 
 class ForgotPasswordController extends Controller
 {
@@ -49,7 +50,24 @@ class ForgotPasswordController extends Controller
         ]);
 
         // Enviar correo electrónico
-        Mail::to($email)->send(new RestablecerContrasenaMail($token, $email));
+        if (env('RESEND_API_KEY')) {
+            // Enviar usando la API HTTP de Resend para evadir el bloqueo de puertos SMTP de Render
+            $response = Http::withHeaders([
+                'Authorization' => 'Bearer ' . env('RESEND_API_KEY'),
+            ])->post('https://api.resend.com/emails', [
+                'from' => env('MAIL_FROM_ADDRESS', 'onboarding@resend.dev'),
+                'to' => $email,
+                'subject' => 'Restablecimiento de Contraseña - Liceo Nicolás Aguilar Murillo',
+                'html' => view('emails.recuperar_correo', ['token' => $token, 'email' => $email])->render(),
+            ]);
+
+            if ($response->failed()) {
+                throw new \Exception('Error al enviar correo por la API de Resend: ' . $response->body());
+            }
+        } else {
+            // Alternativa local o SMTP tradicional
+            Mail::to($email)->send(new RestablecerContrasenaMail($token, $email));
+        }
 
         return back()->with('status', 'Hemos enviado por correo el enlace para restablecer tu contraseña. Por favor, revisa tu bandeja de entrada o tus logs locales.');
     }
