@@ -57,6 +57,9 @@ class DashboardController extends Controller
         $alertas = Asistencia::selectRaw('id_estudiante, count(*) as ausencias_count')
             ->whereYear('fecha', $year)
             ->whereIn('estado_asistencia', ['Ausente', 'A'])
+            ->whereHas('estudiante', function($q) {
+                $q->where('estado', true);
+            })
             ->groupBy('id_estudiante')
             ->havingRaw('count(*) >= 3')
             ->with('estudiante')

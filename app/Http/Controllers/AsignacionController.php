@@ -16,7 +16,7 @@ class AsignacionController extends Controller
         $activePeriod = PeriodoLectivo::where('estado', true)->first();
         
         // Listado de profesores
-        $profesores = Usuario::where('id_rol', 2)->get();
+        $profesores = Usuario::where('id_rol', 2)->where('estado', true)->get();
         
         // Listado de secciones
         $secciones = Seccion::where('estado', true)->get();

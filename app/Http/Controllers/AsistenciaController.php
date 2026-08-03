@@ -61,6 +61,9 @@ class AsistenciaController extends Controller
         // Obtener estudiantes matriculados en la sección
         $matriculas = MatriculaEstudiante::where('id_seccion', $asignacion->id_seccion)
             ->where('id_periodo', $activePeriod->id_periodo ?? 0)
+            ->whereHas('estudiante', function($q) {
+                $q->where('estado', true);
+            })
             ->with('estudiante')
             ->get();
 

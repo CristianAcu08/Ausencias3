@@ -76,6 +76,9 @@ class ReporteController extends Controller
         // Obtener estudiantes matriculados
         $matriculas = MatriculaEstudiante::where('id_seccion', $request->id_seccion)
             ->where('id_periodo', $activePeriod->id_periodo ?? 0)
+            ->whereHas('estudiante', function($q) {
+                $q->where('estado', true);
+            })
             ->with('estudiante')
             ->get();
 

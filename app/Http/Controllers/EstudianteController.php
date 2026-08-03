@@ -14,7 +14,7 @@ class EstudianteController extends Controller
     {
         $activePeriod = PeriodoLectivo::where('estado', true)->first();
         
-        $query = Estudiante::query()->with('matriculaActiva.seccion');
+        $query = Estudiante::where('estado', true)->with('matriculaActiva.seccion');
 
         // Búsqueda por nombre o cédula
         if ($request->filled('search')) {
