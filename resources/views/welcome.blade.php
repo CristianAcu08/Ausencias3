@@ -29,7 +29,7 @@
                     <span class="input-icon">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                     </span>
-                    <input type="text" name="usuario" id="usuario" class="form-input" placeholder="admin, profesor, guia..." value="{{ old('usuario') }}" required>
+                    <input type="text" name="usuario" id="usuario" class="form-input" placeholder="Ingresa tu usuario" value="{{ old('usuario') }}" required>
                 </div>
             </div>
 
@@ -56,16 +56,7 @@
             <button type="submit" class="btn-login">Iniciar Sesión</button>
         </form>
 
-        <div class="login-demo-info">
-            <details>
-                <summary>Ver credenciales de demostración</summary>
-                <ul>
-                    <li><strong>Administrador:</strong> admin / 123</li>
-                    <li><strong>Profesor:</strong> profesor / 123</li>
-                    <li><strong>Orientación:</strong> guia / 123</li>
-                </ul>
-            </details>
-        </div>
+
     </div>
 </div>
 @endsection
