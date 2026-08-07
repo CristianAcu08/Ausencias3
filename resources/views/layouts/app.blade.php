@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Control de Ausencias')</title>
     <link rel="icon" type="image/jpeg" href="{{ asset('images/logo_colegio.jpg') }}">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     @vite(['resources/css/estilo.css', 'resources/js/app.js'])
 </head>
 <body>
@@ -130,6 +131,55 @@
                 </div>
             </main>
         </div>
+    @endif
+    <!-- SweetAlert2 Global Styling & Flash Messages -->
+    <style>
+        .swal2-popup {
+            font-family: var(--font-heading), var(--font-body), sans-serif !important;
+            border-radius: var(--border-radius-lg) !important;
+            box-shadow: var(--shadow-main) !important;
+        }
+    </style>
+
+    @if(session('success'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Completado!',
+                    text: "{{ session('success') }}",
+                    confirmButtonColor: 'var(--accent-primary)',
+                    timer: 3500,
+                    timerProgressBar: true
+                });
+            });
+        </script>
+    @endif
+
+    @if(session('error'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: "{{ session('error') }}",
+                    confirmButtonColor: 'var(--accent-primary)'
+                });
+            });
+        </script>
+    @endif
+
+    @if(session('status'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                Swal.fire({
+                    icon: 'info',
+                    title: 'Información',
+                    text: "{{ session('status') }}",
+                    confirmButtonColor: 'var(--accent-primary)'
+                });
+            });
+        </script>
     @endif
 </body>
 </html>

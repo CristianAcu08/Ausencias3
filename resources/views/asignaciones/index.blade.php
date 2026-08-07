@@ -444,35 +444,60 @@ document.addEventListener('DOMContentLoaded', function() {
             const sectionId = this.getAttribute('data-section');
             const sectionName = this.getAttribute('data-sectionname');
 
-            if (confirm(`¿Estás seguro de que deseas eliminar todas las materias asignadas al docente ${userName} en la sección ${sectionName}?`)) {
-                
-                // Para eliminar, enviamos un arreglo vacío de materias a save_materias
-                fetch('{{ route("asignaciones.save_materias") }}', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                    },
-                    body: JSON.stringify({
-                        id_usuario: userId,
-                        id_seccion: sectionId,
-                        materias: []
+            Swal.fire({
+                title: '¿Eliminar Carga Académica?',
+                text: `¿Estás seguro de que deseas eliminar todas las materias asignadas al docente ${userName} en la sección ${sectionName}?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#EF4444',
+                cancelButtonColor: '#6B7280',
+                confirmButtonText: 'Sí, eliminar todo',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Para eliminar, enviamos un arreglo vacío de materias a save_materias
+                    fetch('{{ route("asignaciones.save_materias") }}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        },
+                        body: JSON.stringify({
+                            id_usuario: userId,
+                            id_seccion: sectionId,
+                            materias: []
+                        })
                     })
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        alert('Cargas académicas eliminadas con éxito.');
-                        window.location.reload();
-                    } else {
-                        alert('Error al eliminar: ' + (data.error || 'Ocurrió un problema.'));
-                    }
-                })
-                .catch(error => {
-                    console.error('Error al eliminar:', error);
-                    alert('Error de red al conectar con el servidor.');
-                });
-            }
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            Swal.fire({
+                                icon: 'success',
+                                title: '¡Eliminado!',
+                                text: 'Cargas académicas eliminadas con éxito.',
+                                timer: 2000,
+                                showConfirmButton: false
+                            }).then(() => {
+                                window.location.reload();
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: 'Error al eliminar: ' + (data.error || 'Ocurrió un problema.')
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error al eliminar:', error);
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: 'Error de red al conectar con el servidor.'
+                        });
+                    });
+                }
+            });
         });
     });
 });

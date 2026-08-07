@@ -350,10 +350,22 @@ document.addEventListener('DOMContentLoaded', function() {
             e.preventDefault();
             const id = this.getAttribute('data-id');
             const username = this.getAttribute('data-username');
-            if (confirm(`¿Estás seguro de que deseas eliminar al usuario "${username}"?`)) {
-                deactivateForm.action = `/usuarios/deactivate/${id}`;
-                deactivateForm.submit();
-            }
+            
+            Swal.fire({
+                title: '¿Desactivar Usuario?',
+                text: `¿Estás seguro de que deseas desactivar al usuario "${username}"?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#EF4444',
+                cancelButtonColor: '#6B7280',
+                confirmButtonText: 'Sí, desactivar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    deactivateForm.action = `/usuarios/deactivate/${id}`;
+                    deactivateForm.submit();
+                }
+            });
         });
     });
 });

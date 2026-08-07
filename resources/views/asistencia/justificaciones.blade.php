@@ -303,26 +303,55 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
 
                 document.querySelectorAll('.btn-delete-justif').forEach(b => {
-                    b.addEventListener('click', async function() {
+                    b.addEventListener('click', function() {
                         const studentId = this.getAttribute('data-id');
-                        if (confirm('¿Está seguro de eliminar esta justificación? El estudiante volverá a marcarse como Ausente.')) {
-                            try {
-                                const res = await fetch('/asistencia/injustificar', {
-                                    method: 'POST',
-                                    headers: {
-                                        'Content-Type': 'application/json',
-                                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                                    },
-                                    body: JSON.stringify({
-                                        id_asignacion: {{ $asignacion->id_asignacion }},
-                                        id_estudiante: studentId,
-                                        fecha: fecha
-                                    })
-                                });
+                        
+                        Swal.fire({
+                            title: '¿Eliminar Justificación?',
+                            text: '¿Está seguro de eliminar esta justificación? El estudiante volverá a marcarse como Ausente.',
+                            icon: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#EF4444',
+                            cancelButtonColor: '#6B7280',
+                            confirmButtonText: 'Sí, eliminar',
+                            cancelButtonText: 'Cancelar'
+                        }).then(async (result) => {
+                            if (result.isConfirmed) {
+                                try {
+                                    const res = await fetch('/asistencia/injustificar', {
+                                        method: 'POST',
+                                        headers: {
+                                            'Content-Type': 'application/json',
+                                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                                        },
+                                        body: JSON.stringify({
+                                            id_asignacion: {{ $asignacion->id_asignacion }},
+                                            id_estudiante: studentId,
+                                            fecha: fecha
+                                        })
+                                    });
 
-                                if (!res.ok) throw new Error('Error al injustificar');
-                                loadData();
-                            } catch (e) {
+                                    if (!res.ok) throw new Error('Error al injustificar');
+                                    
+                                    Swal.fire({
+                                        icon: 'success',
+                                        title: 'Eliminado',
+                                        text: 'Justificación eliminada con éxito.',
+                                        timer: 1500,
+                                        showConfirmButton: false
+                                    });
+                                    loadData();
+                                } catch (e) {
+                                    Swal.fire({
+                                        icon: 'error',
+                                        title: 'Error',
+                                        text: 'No se pudo procesar la solicitud.'
+                                    });
+                                }
+                            }
+                        });
+                    });
+                });
                                 console.error(e);
                                 alert('Error al procesar la solicitud.');
                             }
@@ -398,27 +427,56 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
 
                 document.querySelectorAll('.btn-history-delete').forEach(b => {
-                    b.addEventListener('click', async function() {
+                    b.addEventListener('click', function() {
                         const studentId = this.getAttribute('data-id');
                         const histDate = this.getAttribute('data-date');
-                        if (confirm('¿Está seguro de eliminar esta justificación? El estudiante volverá a marcarse como Ausente.')) {
-                            try {
-                                const res = await fetch('/asistencia/injustificar', {
-                                    method: 'POST',
-                                    headers: {
-                                        'Content-Type': 'application/json',
-                                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                                    },
-                                    body: JSON.stringify({
-                                        id_asignacion: {{ $asignacion->id_asignacion }},
-                                        id_estudiante: studentId,
-                                        fecha: histDate
-                                    })
-                                });
+                        
+                        Swal.fire({
+                            title: '¿Eliminar Justificación?',
+                            text: '¿Está seguro de eliminar esta justificación? El estudiante volverá a marcarse como Ausente.',
+                            icon: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#EF4444',
+                            cancelButtonColor: '#6B7280',
+                            confirmButtonText: 'Sí, eliminar',
+                            cancelButtonText: 'Cancelar'
+                        }).then(async (result) => {
+                            if (result.isConfirmed) {
+                                try {
+                                    const res = await fetch('/asistencia/injustificar', {
+                                        method: 'POST',
+                                        headers: {
+                                            'Content-Type': 'application/json',
+                                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                                        },
+                                        body: JSON.stringify({
+                                            id_asignacion: {{ $asignacion->id_asignacion }},
+                                            id_estudiante: studentId,
+                                            fecha: histDate
+                                        })
+                                    });
 
-                                if (!res.ok) throw new Error('Error al injustificar');
-                                loadData();
-                            } catch (e) {
+                                    if (!res.ok) throw new Error('Error al injustificar');
+                                    
+                                    Swal.fire({
+                                        icon: 'success',
+                                        title: 'Eliminado',
+                                        text: 'Justificación eliminada con éxito.',
+                                        timer: 1500,
+                                        showConfirmButton: false
+                                    });
+                                    loadData();
+                                } catch (e) {
+                                    Swal.fire({
+                                        icon: 'error',
+                                        title: 'Error',
+                                        text: 'No se pudo procesar la solicitud.'
+                                    });
+                                }
+                            }
+                        });
+                    });
+                });
                                 console.error(e);
                                 alert('Error al procesar la solicitud.');
                             }

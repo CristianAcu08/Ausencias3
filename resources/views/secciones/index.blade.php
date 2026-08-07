@@ -303,10 +303,22 @@ document.addEventListener('DOMContentLoaded', function() {
             e.preventDefault();
             const id = this.getAttribute('data-id');
             const name = this.getAttribute('data-name');
-            if (confirm(`¿Estás seguro de que deseas desactivar la sección ${name}?`)) {
-                deactivateForm.action = `/secciones/deactivate/${id}`;
-                deactivateForm.submit();
-            }
+            
+            Swal.fire({
+                title: '¿Desactivar Sección?',
+                text: `¿Estás seguro de que deseas desactivar la sección ${name}?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#EF4444',
+                cancelButtonColor: '#6B7280',
+                confirmButtonText: 'Sí, desactivar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    deactivateForm.action = `/secciones/deactivate/${id}`;
+                    deactivateForm.submit();
+                }
+            });
         });
     });
 

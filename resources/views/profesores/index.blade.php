@@ -282,10 +282,22 @@ document.addEventListener('DOMContentLoaded', function() {
             e.preventDefault();
             const id = this.getAttribute('data-id');
             const name = this.getAttribute('data-name');
-            if (confirm(`¿Estás seguro de que deseas desactivar al profesor ${name}?`)) {
-                deactivateForm.action = `/profesores/deactivate/${id}`;
-                deactivateForm.submit();
-            }
+            
+            Swal.fire({
+                title: '¿Desactivar Profesor?',
+                text: `¿Estás seguro de que deseas desactivar al profesor ${name}?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#EF4444',
+                cancelButtonColor: '#6B7280',
+                confirmButtonText: 'Sí, desactivar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    deactivateForm.action = `/profesores/deactivate/${id}`;
+                    deactivateForm.submit();
+                }
+            });
         });
     });
 
