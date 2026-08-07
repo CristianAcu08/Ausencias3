@@ -57,7 +57,7 @@
                     @php
                         // Derivar Nivel / Grado del campo DB
                         $nivelMap = [
-                            'Sétimo' => 'Grado 7°',
+                            'Séptimo' => 'Grado 7°',
                             'Octavo' => 'Grado 8°',
                             'Noveno' => 'Grado 9°',
                             'Décimo' => 'Grado 10°',
@@ -71,7 +71,7 @@
                         $numGrupo = $partes[1] ?? '';
                         $descriptivo = '';
                         $nivelesDesc = [
-                            '7' => 'Sétimo',
+                            '7' => 'Séptimo',
                             '8' => 'Octavo',
                             '9' => 'Noveno',
                             '10' => 'Décimo',
@@ -142,7 +142,7 @@
                 <div>
                     <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Nivel / Grado</label>
                     <select name="nivel" class="modal-form-select" required>
-                        <option value="Sétimo">Sétimo</option>
+                        <option value="Séptimo">Séptimo</option>
                         <option value="Octavo">Octavo</option>
                         <option value="Noveno">Noveno</option>
                         <option value="Décimo">Décimo</option>
@@ -182,7 +182,7 @@
                 <div>
                     <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Nivel / Grado</label>
                     <select name="nivel" id="edit_nivel" class="modal-form-select" required>
-                        <option value="Sétimo">Sétimo</option>
+                        <option value="Séptimo">Séptimo</option>
                         <option value="Octavo">Octavo</option>
                         <option value="Noveno">Noveno</option>
                         <option value="Décimo">Décimo</option>
@@ -325,8 +325,8 @@ document.addEventListener('DOMContentLoaded', function() {
         // Cabeceras según el mockup: ID, Grado, Nombre
         const data = [
             ["ID", "Grado", "Nombre"],
-            ["7-1", "Grado 7º", "Sétimo Uno"],
-            ["7-2", "Grado 7º", "Sétimo Dos"],
+            ["7-1", "Grado 7º", "Séptimo Uno"],
+            ["7-2", "Grado 7º", "Séptimo Dos"],
             ["8-1", "Grado 8º", "Octavo Uno"]
         ];
         

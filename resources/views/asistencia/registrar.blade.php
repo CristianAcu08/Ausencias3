@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @php
-    // Obtener el nombre completo de la sección (ej. "7-1" -> "Sétimo Uno")
+    // Obtener el nombre completo de la sección (ej. "7-1" -> "Séptimo Uno")
     $nivel = $asignacion->seccion->nivel;
     $nombre = $asignacion->seccion->nombre_seccion;
     $nombre_completo_seccion = $nivel;

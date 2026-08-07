@@ -65,7 +65,7 @@ class EstudianteController extends Controller
             if (!$seccion) {
                 $nivel = 'Otros';
                 $primerCaracter = substr($seccionNombre, 0, 1);
-                if ($primerCaracter == '7') $nivel = 'Sétimo';
+                if ($primerCaracter == '7') $nivel = 'Séptimo';
                 elseif ($primerCaracter == '8') $nivel = 'Octavo';
                 elseif ($primerCaracter == '9') $nivel = 'Noveno';
                 elseif ($primerCaracter == '1') {

@@ -45,7 +45,7 @@
                     $numNivel = $partes[0] ?? '';
                     $numGrupo = $partes[1] ?? '';
                     $nivelesDesc = [
-                        '7' => 'Sétimo', '8' => 'Octavo', '9' => 'Noveno',
+                        '7' => 'Séptimo', '8' => 'Octavo', '9' => 'Noveno',
                         '10' => 'Décimo', '11' => 'Undécimo'
                     ];
                     $gruposMap = [

@@ -141,7 +141,7 @@
                             @foreach($secciones as $seccion)
                                 @php
                                     $nivelMap = [
-                                        'Sétimo' => 'Sétima Una',
+                                        'Séptimo' => 'Séptima Una',
                                         'Octavo' => 'Octava Una',
                                         'Noveno' => 'Novena Una',
                                         'Décimo' => 'Décima Una',
@@ -217,7 +217,7 @@
                             @foreach($secciones as $seccion)
                                 @php
                                     $nivelMap = [
-                                        'Sétimo' => 'Sétima Una',
+                                        'Séptimo' => 'Séptima Una',
                                         'Octavo' => 'Octava Una',
                                         'Noveno' => 'Novena Una',
                                         'Décimo' => 'Décima Una',

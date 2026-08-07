@@ -65,7 +65,7 @@ class SeccionController extends Controller
             // Mapear Grado a Nivel del DB
             $gradoInput = trim($row['grado']);
             $nivel = 'Otros';
-            if (stripos($gradoInput, '7') !== false) $nivel = 'Sétimo';
+            if (stripos($gradoInput, '7') !== false) $nivel = 'Séptimo';
             elseif (stripos($gradoInput, '8') !== false) $nivel = 'Octavo';
             elseif (stripos($gradoInput, '9') !== false) $nivel = 'Noveno';
             elseif (stripos($gradoInput, '10') !== false) $nivel = 'Décimo';
