@@ -61,8 +61,7 @@
                             'Octavo' => 'Grado 8°',
                             'Noveno' => 'Grado 9°',
                             'Décimo' => 'Grado 10°',
-                            'Undécimo' => 'Grado 11°',
-                            'Duodécimo' => 'Grado 12°'
+                            'Undécimo' => 'Grado 11°'
                         ];
                         $gradoLabel = $nivelMap[$seccion->nivel] ?? "Grado {$seccion->nivel}";
 
@@ -76,8 +75,7 @@
                             '8' => 'Octavo',
                             '9' => 'Noveno',
                             '10' => 'Décimo',
-                            '11' => 'Undécimo',
-                            '12' => 'Duodécimo'
+                            '11' => 'Undécimo'
                         ];
                         $gruposMap = [
                             '1' => 'Uno',
@@ -149,7 +147,6 @@
                         <option value="Noveno">Noveno</option>
                         <option value="Décimo">Décimo</option>
                         <option value="Undécimo">Undécimo</option>
-                        <option value="Duodécimo">Duodécimo</option>
                     </select>
                 </div>
 
@@ -190,7 +187,6 @@
                         <option value="Noveno">Noveno</option>
                         <option value="Décimo">Décimo</option>
                         <option value="Undécimo">Undécimo</option>
-                        <option value="Duodécimo">Duodécimo</option>
                     </select>
                 </div>
 

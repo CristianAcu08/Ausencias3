@@ -72,7 +72,6 @@ class EstudianteController extends Controller
                     $dosCaracteres = substr($seccionNombre, 0, 2);
                     if ($dosCaracteres == '10') $nivel = 'Décimo';
                     elseif ($dosCaracteres == '11') $nivel = 'Undécimo';
-                    elseif ($dosCaracteres == '12') $nivel = 'Duodécimo';
                 }
 
                 $seccion = Seccion::create([

@@ -101,7 +101,7 @@
                         $numGrupo = $partes[1] ?? '';
                         $nivelesDesc = [
                             '7' => 'Sétimo', '8' => 'Octavo', '9' => 'Noveno',
-                            '10' => 'Décimo', '11' => 'Undécimo', '12' => 'Duodécimo'
+                            '10' => 'Décimo', '11' => 'Undécimo'
                         ];
                         $gruposMap = [
                             '1' => 'Uno', '2' => 'Dos', '3' => 'Tres', '4' => 'Cuatro', '5' => 'Cinco', '6' => 'Seis'

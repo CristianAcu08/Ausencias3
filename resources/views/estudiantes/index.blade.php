@@ -145,8 +145,7 @@
                                         'Octavo' => 'Octava Una',
                                         'Noveno' => 'Novena Una',
                                         'Décimo' => 'Décima Una',
-                                        'Undécimo' => 'Undécima Una',
-                                        'Duodécimo' => 'Duodécima Una'
+                                        'Undécimo' => 'Undécima Una'
                                     ];
                                     $nivelLabel = ($nivelMap[$seccion->nivel] ?? $seccion->nivel) . " ({$seccion->nombre_seccion})";
                                 @endphp
@@ -222,8 +221,7 @@
                                         'Octavo' => 'Octava Una',
                                         'Noveno' => 'Novena Una',
                                         'Décimo' => 'Décima Una',
-                                        'Undécimo' => 'Undécima Una',
-                                        'Duodécimo' => 'Duodécima Una'
+                                        'Undécimo' => 'Undécima Una'
                                     ];
                                     $nivelLabel = ($nivelMap[$seccion->nivel] ?? $seccion->nivel) . " ({$seccion->nombre_seccion})";
                                 @endphp

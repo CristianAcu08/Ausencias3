@@ -70,7 +70,6 @@ class SeccionController extends Controller
             elseif (stripos($gradoInput, '9') !== false) $nivel = 'Noveno';
             elseif (stripos($gradoInput, '10') !== false) $nivel = 'Décimo';
             elseif (stripos($gradoInput, '11') !== false) $nivel = 'Undécimo';
-            elseif (stripos($gradoInput, '12') !== false) $nivel = 'Duodécimo';
             else $nivel = $gradoInput;
 
             Seccion::updateOrCreate([
