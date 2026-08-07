@@ -24,6 +24,7 @@ class AsistenciaController extends Controller
         
         $asignaciones = AsignacionDocente::where('id_usuario', $docenteId)
             ->where('id_periodo', $activePeriod->id_periodo ?? 0)
+            ->where('estado', true)
             ->with(['seccion', 'materia'])
             ->get();
 

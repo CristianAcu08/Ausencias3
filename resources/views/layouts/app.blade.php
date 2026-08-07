@@ -54,6 +54,11 @@
                                 Secciones
                             </a>
 
+                            <a href="{{ route('materias.index') }}" class="nav-item {{ Route::is('materias.index') ? 'active' : '' }}">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M6 6h10M6 10h10"/></svg>
+                                Materias
+                            </a>
+
                             <a href="{{ route('asignaciones.index') }}" class="nav-item {{ Route::is('asignaciones.index') ? 'active' : '' }}">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
                                 Asignaciones

@@ -102,11 +102,11 @@ class EstudianteController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'cedula' => 'required|string|unique:estudiantes,cedula',
+            'cedula' => 'required|string|regex:/^[0-9\-]+$/|unique:estudiantes,cedula',
             'nombre' => 'required|string|max:100',
             'apellido' => 'required|string|max:100',
             'fecha_nacimiento' => 'required|date',
-            'telefono' => 'nullable|string|max:20',
+            'telefono' => 'nullable|string|regex:/^[0-9\-]+$/|max:20',
             'direccion' => 'nullable|string|max:250',
             'id_seccion' => 'required|exists:secciones,id_seccion',
         ]);
@@ -143,11 +143,11 @@ class EstudianteController extends Controller
         $estudiante = Estudiante::findOrFail($id);
         
         $request->validate([
-            'cedula' => 'required|string|unique:estudiantes,cedula,' . $id . ',id_estudiante',
+            'cedula' => 'required|string|regex:/^[0-9\-]+$/|unique:estudiantes,cedula,' . $id . ',id_estudiante',
             'nombre' => 'required|string|max:100',
             'apellido' => 'required|string|max:100',
             'fecha_nacimiento' => 'required|date',
-            'telefono' => 'nullable|string|max:20',
+            'telefono' => 'nullable|string|regex:/^[0-9\-]+$/|max:20',
             'direccion' => 'nullable|string|max:250',
             'id_seccion' => 'required|exists:secciones,id_seccion',
         ]);

@@ -8,6 +8,7 @@ use App\Models\PeriodoLectivo;
 use App\Models\MatriculaEstudiante;
 use App\Models\AsignacionDocente;
 use App\Models\Asistencia;
+use App\Models\Materia;
 use Illuminate\Support\Facades\Auth;
 
 class ReporteController extends Controller
@@ -50,7 +51,10 @@ class ReporteController extends Controller
             ->orderBy('nombre_seccion')
             ->get();
 
-        return view('reportes.index', compact('secciones', 'activePeriod'));
+        // Obtener materias activas
+        $materias = Materia::where('estado', true)->orderBy('nombre')->get();
+
+        return view('reportes.index', compact('secciones', 'activePeriod', 'materias'));
     }
 
     public function getData(Request $request)
@@ -64,6 +68,7 @@ class ReporteController extends Controller
             'id_seccion' => 'required|exists:secciones,id_seccion',
             'desde' => 'required|date',
             'hasta' => 'required|date',
+            'id_materia' => 'nullable|exists:materias,id_materia'
         ]);
 
         $activePeriod = PeriodoLectivo::where('estado', true)->first();
@@ -90,10 +95,16 @@ class ReporteController extends Controller
             ];
         })->sortBy('nombre_completo')->values();
 
-        // Obtener asignaciones de la sección
-        $asignacionIds = AsignacionDocente::where('id_seccion', $request->id_seccion)
+        // Obtener asignaciones de la sección, opcionalmente filtrado por materia
+        $asignacionQuery = AsignacionDocente::where('id_seccion', $request->id_seccion)
             ->where('id_periodo', $activePeriod->id_periodo ?? 0)
-            ->pluck('id_asignacion');
+            ->where('estado', true);
+
+        if ($request->filled('id_materia')) {
+            $asignacionQuery->where('id_materia', $request->id_materia);
+        }
+
+        $asignacionIds = $asignacionQuery->pluck('id_asignacion');
 
         // Obtener registros de asistencia en el rango de fechas
         $attendanceRecords = Asistencia::whereIn('id_asignacion', $asignacionIds)

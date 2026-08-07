@@ -50,13 +50,13 @@ class UsuarioController extends Controller
         $this->checkPermission();
 
         $request->validate([
-            'cedula' => 'required|string|unique:usuarios,cedula',
+            'cedula' => 'required|string|regex:/^[0-9\-]+$/|unique:usuarios,cedula',
             'nombre_usuario' => 'required|string|max:100|unique:usuarios,nombre_usuario',
             'nombre' => 'required|string|max:150',
             'correo' => 'required|email|unique:usuarios,correo',
             'id_rol' => 'required|exists:rol,id_rol',
             'contrasena' => 'required|string|min:3',
-            'telefono' => 'nullable|string|max:20',
+            'telefono' => 'nullable|string|regex:/^[0-9\-]+$/|max:20',
         ]);
 
         Usuario::create([
@@ -80,13 +80,13 @@ class UsuarioController extends Controller
         $usuario = Usuario::findOrFail($id);
 
         $request->validate([
-            'cedula' => 'required|string|unique:usuarios,cedula,' . $id . ',id_usuario',
+            'cedula' => 'required|string|regex:/^[0-9\-]+$/|unique:usuarios,cedula,' . $id . ',id_usuario',
             'nombre_usuario' => 'required|string|max:100|unique:usuarios,nombre_usuario,' . $id . ',id_usuario',
             'nombre' => 'required|string|max:150',
             'correo' => 'required|email|unique:usuarios,correo,' . $id . ',id_usuario',
             'id_rol' => 'required|exists:rol,id_rol',
             'contrasena' => 'nullable|string|min:3',
-            'telefono' => 'nullable|string|max:20',
+            'telefono' => 'nullable|string|regex:/^[0-9\-]+$/|max:20',
         ]);
 
         $data = [

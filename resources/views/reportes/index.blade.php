@@ -9,7 +9,7 @@
 
 <div class="glass-card" style="padding: 2rem; border-radius: 16px; background-color: var(--bg-glass); box-shadow: var(--shadow-main);">
     
-    <!-- Filtros de fecha y sección -->
+    <!-- Filtros de fecha, sección y materia -->
     <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; margin-bottom: 2rem; flex-wrap: wrap;">
         
         <div style="display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; flex-grow: 1;">
@@ -22,6 +22,17 @@
                     @empty
                         <option value="">Sin secciones disponibles</option>
                     @endforelse
+                </select>
+            </div>
+
+            <!-- Materia -->
+            <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                <label for="rep-materia-select" style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Materia</label>
+                <select id="rep-materia-select" style="min-width: 220px; padding: 0.6rem 1rem; border-radius: 8px; border: none; background-color: #CBE0F2; color: #0D2B52; font-weight: 600; outline: none; cursor: pointer;">
+                    <option value="">Todas las Materias</option>
+                    @foreach($materias as $materia)
+                        <option value="{{ $materia->id_materia }}">{{ $materia->nombre }} ({{ $materia->codigo }})</option>
+                    @endforeach
                 </select>
             </div>
 
@@ -63,6 +74,7 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const sectionSelect = document.getElementById('rep-section-select');
+    const materiaSelect = document.getElementById('rep-materia-select');
     const startInput = document.getElementById('rep-start-date');
     const endInput = document.getElementById('rep-end-date');
     const btnExport = document.getElementById('btn-export-excel');
@@ -98,6 +110,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const sectionId = sectionSelect.value;
         const start = startInput.value;
         const end = endInput.value;
+        const materiaId = materiaSelect.value;
 
         if (!sectionId || !start || !end) {
             thead.innerHTML = '';
@@ -109,7 +122,12 @@ document.addEventListener('DOMContentLoaded', function() {
         tbody.innerHTML = `<tr><td style="text-align:center; padding: 2rem; color:var(--text-muted)">Cargando reporte...</td></tr>`;
 
         try {
-            const response = await fetch(`/reportes/data?id_seccion=${sectionId}&desde=${start}&hasta=${end}`);
+            let url = `/reportes/data?id_seccion=${sectionId}&desde=${start}&hasta=${end}`;
+            if (materiaId) {
+                url += `&id_materia=${materiaId}`;
+            }
+            
+            const response = await fetch(url);
             if (!response.ok) throw new Error('Error al cargar reporte');
             const data = await response.json();
 
@@ -131,7 +149,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             // Generar Cuerpo
             if (dates.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding: 3rem; color:var(--text-muted); font-style: italic;">No se registran tomas de asistencia en este rango de fechas.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="${2 + dates.length + 1}" style="text-align:center; padding: 3rem; color:var(--text-muted); font-style: italic;">No se registran tomas de asistencia en este rango de fechas para los filtros seleccionados.</td></tr>`;
                 return;
             }
 
@@ -193,6 +211,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // 3. Listener de cambios en los filtros
     sectionSelect.addEventListener('change', loadReport);
+    materiaSelect.addEventListener('change', loadReport);
     startInput.addEventListener('change', loadReport);
     endInput.addEventListener('change', loadReport);
 
@@ -211,7 +230,8 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Obtener el nombre de la sección seleccionada para el nombre de archivo
         const secText = sectionSelect.options[sectionSelect.selectedIndex].text.replace(/[^a-zA-Z0-9]/g, '_');
-        const filename = `Reporte_Asistencia_${secText}_${startInput.value}_a_${endInput.value}.xlsx`;
+        const matText = materiaSelect.value ? '_' + materiaSelect.options[materiaSelect.selectedIndex].text.replace(/[^a-zA-Z0-9]/g, '_') : '_Todas_Materias';
+        const filename = `Reporte_Asistencia_${secText}${matText}_${startInput.value}_a_${endInput.value}.xlsx`;
 
         XLSX.writeFile(wb, filename);
     });

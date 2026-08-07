@@ -19,9 +19,9 @@
     }
 @endphp
 
-@section('title', 'Asistencia — ' . $nombre_completo_seccion . ' - Control de Ausencias')
+@section('title', 'Asistencia — ' . $nombre_completo_seccion . ' (' . $asignacion->materia->nombre . ') - Control de Ausencias')
 @section('page-title')
-    Asistencia — {{ $nombre_completo_seccion }}
+    Asistencia — {{ $nombre_completo_seccion }} ({{ $asignacion->materia->nombre }})
 @endsection
 
 @section('content')
@@ -40,7 +40,7 @@
         </div>
         <div>
             <h2 style="font-size: 1.35rem; font-weight: 800; margin: 0; color: var(--text-primary);">{{ $nombre_completo_seccion }}</h2>
-            <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">Grado {{ $nivel }}° — Año lectivo {{ $activePeriod->anio ?? $asignacion->seccion->anio_lectivo }}</p>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">Materia: <strong>{{ $asignacion->materia->nombre }}</strong> ({{ $asignacion->materia->codigo }}) | Año lectivo {{ $activePeriod->anio ?? $asignacion->seccion->anio_lectivo }}</p>
         </div>
     </div>
 

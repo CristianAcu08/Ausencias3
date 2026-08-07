@@ -7,9 +7,14 @@
 <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; margin-top: 1rem;">
     
     <!-- Carpeta / Badge de la Sección -->
-    <div style="background-color: #E2F0D9; color: #385723; padding: 0.75rem 2.5rem; border-radius: 30px; font-weight: 700; font-size: 1.5rem; display: inline-flex; align-items: center; gap: 0.75rem; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 3rem; font-family: var(--font-heading);">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-        Sección {{ $asignacion->seccion->nombre_seccion }}
+    <div style="background-color: #E2F0D9; color: #385723; padding: 0.75rem 2.5rem; border-radius: 30px; font-weight: 700; font-size: 1.5rem; display: inline-flex; align-items: center; gap: 0.75rem; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 3rem; font-family: var(--font-heading); flex-direction: column; text-align: center;">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            Sección {{ $asignacion->seccion->nombre_seccion }}
+        </div>
+        <div style="font-size: 1rem; font-weight: 600; color: #5B7F49; margin-top: 0.25rem;">
+            {{ $asignacion->materia->nombre }} ({{ $asignacion->materia->codigo }})
+        </div>
     </div>
 
     <!-- Contenedor de las dos opciones -->

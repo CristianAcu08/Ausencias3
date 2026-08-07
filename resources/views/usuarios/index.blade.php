@@ -122,7 +122,7 @@
             <div style="display: flex; flex-direction: column; gap: 1rem;">
                 <div>
                     <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Cédula / Identificación</label>
-                    <input type="text" name="cedula" class="modal-form-input" placeholder="Ej. 1-1111-1111" required style="width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--border-subtle); border-radius: 6px; outline: none;">
+                    <input type="text" name="cedula" class="modal-form-input" placeholder="Ej. 1-1111-1111" required style="width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--border-subtle); border-radius: 6px; outline: none;" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')">
                 </div>
                 
                 <div>
@@ -143,7 +143,7 @@
                 <div style="display: flex; gap: 1rem;">
                     <div style="flex: 1;">
                         <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Teléfono</label>
-                        <input type="text" name="telefono" class="modal-form-input" placeholder="Ej. 8888-8888" style="width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--border-subtle); border-radius: 6px; outline: none;">
+                        <input type="text" name="telefono" class="modal-form-input" placeholder="Ej. 8888-8888" style="width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--border-subtle); border-radius: 6px; outline: none;" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')">
                     </div>
                     <div style="flex: 1;">
                         <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Rol</label>
@@ -194,7 +194,7 @@
             <div style="display: flex; flex-direction: column; gap: 1rem;">
                 <div>
                     <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Cédula / Identificación</label>
-                    <input type="text" name="cedula" id="edit_cedula" class="modal-form-input" required style="width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--border-subtle); border-radius: 6px; outline: none;">
+                    <input type="text" name="cedula" id="edit_cedula" class="modal-form-input" required style="width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--border-subtle); border-radius: 6px; outline: none;" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')">
                 </div>
                 
                 <div>
@@ -215,7 +215,7 @@
                 <div style="display: flex; gap: 1rem;">
                     <div style="flex: 1;">
                         <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Teléfono</label>
-                        <input type="text" name="telefono" id="edit_telefono" class="modal-form-input" style="width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--border-subtle); border-radius: 6px; outline: none;">
+                        <input type="text" name="telefono" id="edit_telefono" class="modal-form-input" style="width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--border-subtle); border-radius: 6px; outline: none;" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')">
                     </div>
                     <div style="flex: 1;">
                         <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Rol</label>

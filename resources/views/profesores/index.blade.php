@@ -103,7 +103,7 @@
             <div class="form-grid">
                 <div>
                     <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Identificación / Cédula</label>
-                    <input type="text" name="cedula" class="modal-form-input" placeholder="Ej. PROF-202" required>
+                    <input type="text" name="cedula" class="modal-form-input" placeholder="Ej. PROF-202" required oninput="this.value = this.value.replace(/[^0-9\-]/g, '')">
                 </div>
                 
                 <div>
@@ -118,7 +118,7 @@
                     </div>
                     <div>
                         <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Teléfono</label>
-                        <input type="text" name="telefono" class="modal-form-input" placeholder="Ej. 8888-8888">
+                        <input type="text" name="telefono" class="modal-form-input" placeholder="Ej. 8888-8888" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')">
                     </div>
                 </div>
 
@@ -148,7 +148,7 @@
             <div class="form-grid">
                 <div>
                     <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Identificación / Cédula</label>
-                    <input type="text" name="cedula" id="edit_cedula" class="modal-form-input" required>
+                    <input type="text" name="cedula" id="edit_cedula" class="modal-form-input" required oninput="this.value = this.value.replace(/[^0-9\-]/g, '')">
                 </div>
                 
                 <div>
@@ -163,7 +163,7 @@
                     </div>
                     <div>
                         <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Teléfono</label>
-                        <input type="text" name="telefono" id="edit_telefono" class="modal-form-input">
+                        <input type="text" name="telefono" id="edit_telefono" class="modal-form-input" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')">
                     </div>
                 </div>
 

@@ -13,6 +13,7 @@ use App\Http\Controllers\ProfesorController;
 
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\ReporteController;
+use App\Http\Controllers\MateriaController;
 
 use App\Http\Controllers\ForgotPasswordController;
 
@@ -32,6 +33,8 @@ Route::get('/asistencia/control/{id_asignacion}', [AsistenciaController::class, 
 
 Route::get('/asignaciones', [AsignacionController::class, 'index'])->middleware('auth')->name('asignaciones.index');
 Route::post('/asignaciones/toggle', [AsignacionController::class, 'toggle'])->middleware('auth')->name('asignaciones.toggle');
+Route::get('/asignaciones/get-materias/{id_usuario}/{id_seccion}', [AsignacionController::class, 'getMaterias'])->middleware('auth')->name('asignaciones.get_materias');
+Route::post('/asignaciones/save-materias', [AsignacionController::class, 'saveMaterias'])->middleware('auth')->name('asignaciones.save_materias');
 
 Route::get('/estudiantes', [EstudianteController::class, 'index'])->middleware('auth')->name('estudiantes.index');
 Route::post('/estudiantes', [EstudianteController::class, 'store'])->middleware('auth')->name('estudiantes.store');
@@ -44,6 +47,12 @@ Route::post('/secciones', [SeccionController::class, 'store'])->middleware('auth
 Route::post('/secciones/update/{id}', [SeccionController::class, 'update'])->middleware('auth')->name('secciones.update');
 Route::post('/secciones/deactivate/{id}', [SeccionController::class, 'deactivate'])->middleware('auth')->name('secciones.deactivate');
 Route::post('/secciones/import', [SeccionController::class, 'import'])->middleware('auth')->name('secciones.import');
+
+Route::get('/materias', [MateriaController::class, 'index'])->middleware('auth')->name('materias.index');
+Route::post('/materias', [MateriaController::class, 'store'])->middleware('auth')->name('materias.store');
+Route::post('/materias/update/{id}', [MateriaController::class, 'update'])->middleware('auth')->name('materias.update');
+Route::post('/materias/deactivate/{id}', [MateriaController::class, 'deactivate'])->middleware('auth')->name('materias.deactivate');
+Route::post('/materias/import', [MateriaController::class, 'import'])->middleware('auth')->name('materias.import');
 
 Route::get('/profesores', [ProfesorController::class, 'index'])->middleware('auth')->name('profesores.index');
 Route::post('/profesores', [ProfesorController::class, 'store'])->middleware('auth')->name('profesores.store');

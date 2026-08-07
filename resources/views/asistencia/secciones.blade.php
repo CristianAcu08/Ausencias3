@@ -39,16 +39,19 @@
                     ];
                     $color = $colors[$index % count($colors)];
 
-                    // Nivel descriptivo
-                    $nivelMap = [
-                        'Sétimo' => 'Sétimo Uno',
-                        'Octavo' => 'Octavo Uno',
-                        'Noveno' => 'Noveno Uno',
-                        'Décimo' => 'Décimo Uno',
-                        'Undécimo' => 'Undécimo Uno',
-                        'Duodécimo' => 'Duodécimo Uno'
+                    // Nivel descriptivo dinámico
+                    $nombreSec = $asignacion->seccion->nombre_seccion;
+                    $partes = explode('-', $nombreSec);
+                    $numNivel = $partes[0] ?? '';
+                    $numGrupo = $partes[1] ?? '';
+                    $nivelesDesc = [
+                        '7' => 'Sétimo', '8' => 'Octavo', '9' => 'Noveno',
+                        '10' => 'Décimo', '11' => 'Undécimo', '12' => 'Duodécimo'
                     ];
-                    $nivelDesc = $nivelMap[$asignacion->seccion->nivel] ?? $asignacion->seccion->nivel;
+                    $gruposMap = [
+                        '1' => 'Uno', '2' => 'Dos', '3' => 'Tres', '4' => 'Cuatro', '5' => 'Cinco', '6' => 'Seis'
+                    ];
+                    $nivelDesc = isset($nivelesDesc[$numNivel]) ? ($nivelesDesc[$numNivel] . ' ' . ($gruposMap[$numGrupo] ?? $numGrupo)) : ($asignacion->seccion->nivel . ' ' . $numGrupo);
                 @endphp
                 <div class="teacher-sec-card" onclick="window.location.href='{{ route('asistencia.control', $asignacion->id_asignacion) }}'">
                     <div class="teacher-sec-color" style="background-color: {{ $color }};">
@@ -58,9 +61,12 @@
                         </div>
                     </div>
                     <div class="teacher-sec-info">
-                        <div class="teacher-sec-id">{{ $asignacion->seccion->nombre_seccion }}</div>
-                        <div class="teacher-sec-grade">Grado {{ $asignacion->seccion->nivel }}</div>
-                        <div class="teacher-sec-name" style="color: {{ $color }};">{{ $nivelDesc }}</div>
+                        <div class="teacher-sec-id" style="display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; width: 100%;">
+                            <span>{{ $asignacion->seccion->nombre_seccion }}</span>
+                            <span style="font-size: 0.75rem; font-weight: normal; color: var(--text-muted); background: var(--bg-primary); padding: 0.1rem 0.35rem; border-radius: 4px;">{{ $asignacion->materia->codigo }}</span>
+                        </div>
+                        <div class="teacher-sec-grade" style="font-weight: bold; margin-top: 0.25rem;">{{ $asignacion->materia->nombre }}</div>
+                        <div class="teacher-sec-name" style="color: {{ $color }}; font-size: 0.8rem; font-weight: 600;">{{ $nivelDesc }}</div>
                     </div>
                 </div>
             @endforeach

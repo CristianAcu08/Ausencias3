@@ -120,7 +120,7 @@
             <div class="form-grid">
                 <div>
                     <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Identificación / Cédula</label>
-                    <input type="text" name="cedula" class="modal-form-input" placeholder="Ej. 117620883" required>
+                    <input type="text" name="cedula" class="modal-form-input" placeholder="Ej. 117620883" required oninput="this.value = this.value.replace(/[^0-9\-]/g, '')">
                 </div>
                 
                 <div class="form-grid two-cols">
@@ -163,7 +163,7 @@
                 <div class="form-grid two-cols">
                     <div>
                         <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Teléfono</label>
-                        <input type="text" name="telefono" class="modal-form-input" placeholder="Ej. 8888-8888">
+                        <input type="text" name="telefono" class="modal-form-input" placeholder="Ej. 8888-8888" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')">
                     </div>
                     <div>
                         <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Dirección</label>
@@ -197,7 +197,7 @@
             <div class="form-grid">
                 <div>
                     <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Identificación / Cédula</label>
-                    <input type="text" name="cedula" id="edit_cedula" class="modal-form-input" required>
+                    <input type="text" name="cedula" id="edit_cedula" class="modal-form-input" required oninput="this.value = this.value.replace(/[^0-9\-]/g, '')">
                 </div>
                 
                 <div class="form-grid two-cols">
@@ -240,7 +240,7 @@
                 <div class="form-grid two-cols">
                     <div>
                         <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Teléfono</label>
-                        <input type="text" name="telefono" id="edit_telefono" class="modal-form-input" placeholder="Ej. 8888-8888">
+                        <input type="text" name="telefono" id="edit_telefono" class="modal-form-input" placeholder="Ej. 8888-8888" oninput="this.value = this.value.replace(/[^0-9\-]/g, '')">
                     </div>
                     <div>
                         <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Dirección</label>
