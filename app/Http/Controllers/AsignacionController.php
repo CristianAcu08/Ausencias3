@@ -94,6 +94,27 @@ class AsignacionController extends Controller
         $id_seccion = $request->id_seccion;
         $materiasInput = $request->input('materias', []); // Arreglo de id_materia a asignar
 
+        // Validar duplicados con otros docentes
+        foreach ($materiasInput as $id_materia) {
+            $duplicate = AsignacionDocente::where([
+                'id_seccion' => $id_seccion,
+                'id_materia' => $id_materia,
+                'id_periodo' => $activePeriod->id_periodo,
+                'estado' => true
+            ])->where('id_usuario', '!=', $id_usuario)
+              ->with(['docente', 'seccion'])
+              ->first();
+
+            if ($duplicate) {
+                $nombreOtroProfesor = $duplicate->docente->nombre ?? $duplicate->docente->nombre_usuario ?? 'otro profesor';
+                $nombreMateria = Materia::find($id_materia)->nombre ?? 'esta materia';
+                $nombreSeccion = $duplicate->seccion->nombre_seccion ?? 'esta sección';
+                return response()->json([
+                    'error' => "La materia '{$nombreMateria}' ya está asignada a '{$nombreOtroProfesor}' en la sección '{$nombreSeccion}'."
+                ], 422);
+            }
+        }
+
         // Obtener asignaciones existentes (tanto activas como inactivas) para esta combinación en este período
         $existingAssignments = AsignacionDocente::where([
             'id_usuario' => $id_usuario,
