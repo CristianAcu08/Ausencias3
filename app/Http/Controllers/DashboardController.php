@@ -32,6 +32,9 @@ class DashboardController extends Controller
 
         // Estadísticas de Asistencia del Año Activo (1 sola consulta en vez de 5)
         $stats = Asistencia::whereYear('fecha', $year)
+            ->whereHas('estudiante', function($q) {
+                $q->where('estado', true);
+            })
             ->selectRaw("
                 count(*) as total,
                 sum(case when estado_asistencia in ('Presente','P') then 1 else 0 end) as presentes,
@@ -67,7 +70,7 @@ class DashboardController extends Controller
                 $q->where('estado', true);
             })
             ->groupBy('id_estudiante')
-            ->havingRaw('count(*) >= 3')
+            ->havingRaw('count(*) >= 1')
             ->with('estudiante')
             ->get();
 
