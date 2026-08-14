@@ -49,7 +49,10 @@
         <!-- Selector de fecha -->
         <div style="display: flex; flex-direction: column; gap: 0.4rem;">
             <label for="att-full-date" style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Fecha de Registro</label>
-            <input type="date" id="att-full-date" style="padding: 0.55rem 1rem; border-radius: 8px; border: none; background-color: #CBE0F2; color: #0D2B52; font-weight: 600; outline: none; cursor: pointer; font-size: 0.9rem;">
+            <input type="date" id="att-full-date" 
+                   min="{{ ($activePeriod->anio ?? date('Y')) }}-01-01" 
+                   max="{{ ($activePeriod->anio ?? date('Y')) }}-12-31" 
+                   style="padding: 0.55rem 1rem; border-radius: 8px; border: none; background-color: #CBE0F2; color: #0D2B52; font-weight: 600; outline: none; cursor: pointer; font-size: 0.9rem;">
         </div>
 
         <!-- Botones Masivos -->
@@ -129,15 +132,25 @@ document.addEventListener('DOMContentLoaded', function() {
     const countContainer = document.getElementById('att-full-count');
     const btnSave = document.getElementById('btn-full-save');
 
-    // 1. Establecer fecha por defecto de hoy
+    // 1. Establecer fecha por defecto de hoy (ajustada al año lectivo activo si difiere)
+    const activeYear = {{ $activePeriod->anio ?? date('Y') }};
     const today = new Date();
+    let defaultDate = today;
+
+    if (today.getFullYear() !== activeYear) {
+        defaultDate = new Date(activeYear, today.getMonth(), today.getDate());
+        if (isNaN(defaultDate.getTime())) {
+            defaultDate = new Date(activeYear, 0, 1);
+        }
+    }
+
     const formatDateInput = (dateObj) => {
         const y = dateObj.getFullYear();
         const m = String(dateObj.getMonth() + 1).padStart(2, '0');
         const d = String(dateObj.getDate()).padStart(2, '0');
         return `${y}-${m}-${d}`;
     };
-    dateInput.value = formatDateInput(today);
+    dateInput.value = formatDateInput(defaultDate);
 
     // 2. Función para actualizar contadores en el cliente
     function updateCounters() {

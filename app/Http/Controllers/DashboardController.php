@@ -11,20 +11,38 @@ use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         if (Auth::user()->id_rol == 2) {
             return redirect()->route('asistencia.secciones');
         }
 
         $activePeriod = PeriodoLectivo::where('estado', true)->first();
-        $year = $activePeriod ? $activePeriod->anio : date('Y');
 
-        // Si no hay datos de asistencia para el año del período activo,
-        // pero sí los hay para el año actual, usamos el año actual para mostrar datos.
-        if (!Asistencia::whereYear('fecha', $year)->exists() && Asistencia::whereYear('fecha', date('Y'))->exists()) {
-            $year = date('Y');
+        // Obtener la lista de años disponibles con asistencias + año actual + año del periodo activo
+        $yearsList = Asistencia::selectRaw('distinct extract(year from fecha) as anio')
+            ->pluck('anio')
+            ->map(fn($y) => (int)$y)
+            ->toArray();
+
+        if ($activePeriod) {
+            $yearsList[] = (int)$activePeriod->anio;
         }
+        $yearsList[] = (int)date('Y');
+        $yearsList = array_unique($yearsList);
+        sort($yearsList);
+
+        // Resolver el año actual a consultar
+        $year = $request->query('year');
+        if (!$year || !in_array((int)$year, $yearsList)) {
+            $defaultYear = $activePeriod ? $activePeriod->anio : date('Y');
+            if (!Asistencia::whereYear('fecha', $defaultYear)->exists() && Asistencia::whereYear('fecha', date('Y'))->exists()) {
+                $year = date('Y');
+            } else {
+                $year = $defaultYear;
+            }
+        }
+        $year = (int)$year;
 
         // Contadores
         $totalEstudiantes = Estudiante::where('estado', true)->count();
@@ -76,6 +94,7 @@ class DashboardController extends Controller
 
         return view('dashboard', compact(
             'year',
+            'yearsList',
             'totalEstudiantes',
             'totalSecciones',
             'porcentajeAsistencia',

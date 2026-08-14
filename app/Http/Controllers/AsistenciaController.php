@@ -108,10 +108,19 @@ class AsistenciaController extends Controller
         ]);
 
         $id_asignacion = $request->id_asignacion;
-        $asignacion = AsignacionDocente::findOrFail($id_asignacion);
+        $asignacion = AsignacionDocente::with('periodoLectivo')->findOrFail($id_asignacion);
 
         if (Auth::user()->id_rol != 2 || $asignacion->id_usuario != Auth::user()->id_usuario) {
             return response()->json(['error' => 'Acceso no autorizado'], 403);
+        }
+
+        // Validar que el año de la fecha corresponda al año del período lectivo de la asignación
+        $periodoYear = $asignacion->periodoLectivo->anio ?? null;
+        if ($periodoYear) {
+            $fechaYear = (int)date('Y', strtotime($request->fecha));
+            if ($fechaYear !== (int)$periodoYear) {
+                return response()->json(['error' => 'La fecha seleccionada no pertenece al año lectivo activo (' . $periodoYear . ')'], 422);
+            }
         }
 
         // 1. Resolver restricción de base de datos creando una Leccion por defecto si no existe
@@ -272,10 +281,19 @@ class AsistenciaController extends Controller
         ]);
 
         $id_asignacion = $request->id_asignacion;
-        $asignacion = AsignacionDocente::findOrFail($id_asignacion);
+        $asignacion = AsignacionDocente::with('periodoLectivo')->findOrFail($id_asignacion);
 
         if (Auth::user()->id_rol != 2 || $asignacion->id_usuario != Auth::user()->id_usuario) {
             return response()->json(['error' => 'Acceso no autorizado'], 403);
+        }
+
+        // Validar que el año de la fecha corresponda al año del período lectivo de la asignación
+        $periodoYear = $asignacion->periodoLectivo->anio ?? null;
+        if ($periodoYear) {
+            $fechaYear = (int)date('Y', strtotime($request->fecha));
+            if ($fechaYear !== (int)$periodoYear) {
+                return response()->json(['error' => 'La fecha seleccionada no pertenece al año lectivo activo (' . $periodoYear . ')'], 422);
+            }
         }
 
         $leccion = Leccion::firstOrCreate(

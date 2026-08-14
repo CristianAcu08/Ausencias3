@@ -3,6 +3,20 @@
 @section('title', 'Dashboard - Control de Ausencias')
 @section('page-title', 'Dashboard Analítico')
 
+@section('topbar-actions')
+<div class="year-selector-container">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2.5" style="margin-right: 0.1rem;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <form method="GET" action="{{ route('dashboard') }}" id="yearFilterForm" style="display: flex; align-items: center; margin: 0; padding: 0; gap: 0.25rem;">
+        <label for="select-year" style="margin: 0; white-space: nowrap;">Año de Consulta:</label>
+        <select name="year" id="select-year" class="year-select" onchange="document.getElementById('yearFilterForm').submit();">
+            @foreach($yearsList as $y)
+                <option value="{{ $y }}" {{ $year == $y ? 'selected' : '' }}>{{ $y }}</option>
+            @endforeach
+        </select>
+    </form>
+</div>
+@endsection
+
 @section('content')
 <div class="dashboard-grid">
     <!-- KPI 1: Estudiantes -->

@@ -122,7 +122,7 @@
                         </div>
                     </div>
                     <div class="topbar-actions">
-                        <!-- Elementos de control removidos -->
+                        @yield('topbar-actions')
                     </div>
                 </header>
 
