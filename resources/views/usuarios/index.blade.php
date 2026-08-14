@@ -44,6 +44,7 @@
                     <th>Nombre Completo</th>
                     <th>Rol</th>
                     <th>Asociación</th>
+                    <th>Estado</th>
                     <th>Acciones</th>
                 </tr>
             </thead>
@@ -77,6 +78,13 @@
                         </td>
                         <td style="font-size: 0.85rem; color: var(--text-secondary);">{{ $asociacion }}</td>
                         <td>
+                            @if($usuario->estado)
+                                <span class="badge active">Activo</span>
+                            @else
+                                <span class="badge inactive">Inactivo</span>
+                            @endif
+                        </td>
+                        <td>
                             <div class="table-actions">
                                 <button class="btn-icon btn-edit-user" title="Editar Usuario"
                                         data-id="{{ $usuario->id_usuario }}"
@@ -85,7 +93,8 @@
                                         data-nombre="{{ $usuario->nombre }}"
                                         data-correo="{{ $usuario->correo }}"
                                         data-telefono="{{ $usuario->telefono }}"
-                                        data-id_rol="{{ $usuario->id_rol }}">
+                                        data-id_rol="{{ $usuario->id_rol }}"
+                                        data-estado="{{ $usuario->estado }}">
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                                 </button>
                                 @if(Auth::user()->id_usuario != $usuario->id_usuario)
@@ -245,6 +254,11 @@
                     </div>
                     <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 0.2rem;">Dejar en blanco para mantener la contraseña actual.</span>
                 </div>
+
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
+                    <input type="checkbox" name="estado" value="1" id="edit_chkEstado" style="width: 16px; height: 16px; cursor: pointer;">
+                    <label for="edit_chkEstado" style="font-size: 0.85rem; color: var(--text-secondary); cursor: pointer; font-weight: 600;">Usuario Activo</label>
+                </div>
             </div>
             
             <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
@@ -307,6 +321,8 @@ document.addEventListener('DOMContentLoaded', function() {
         editHiddenRole.value = this.value;
     });
 
+    const editChkEstado = document.getElementById('edit_chkEstado');
+
     document.querySelectorAll('.btn-edit-user').forEach(btn => {
         btn.addEventListener('click', function() {
             const id = this.getAttribute('data-id');
@@ -316,6 +332,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const correo = this.getAttribute('data-correo');
             const telefono = this.getAttribute('data-telefono');
             const id_rol = this.getAttribute('data-id_rol');
+            const estado = this.getAttribute('data-estado');
 
             // Llenar formulario
             editCedula.value = cedula;
@@ -325,6 +342,7 @@ document.addEventListener('DOMContentLoaded', function() {
             editTelefono.value = telefono || '';
             editSelectRole.value = id_rol;
             editHiddenRole.value = id_rol;
+            editChkEstado.checked = parseInt(estado) === 1;
 
             // Form Action
             editForm.action = `/usuarios/update/${id}`;

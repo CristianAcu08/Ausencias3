@@ -11,7 +11,7 @@ class ProfesorController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Usuario::where('id_rol', 2)->where('estado', true);
+        $query = Usuario::where('id_rol', 2);
 
         // Buscar por nombre, cedula o correo
         if ($request->filled('search')) {

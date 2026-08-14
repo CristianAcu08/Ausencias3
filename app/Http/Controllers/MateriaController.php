@@ -10,7 +10,7 @@ class MateriaController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Materia::where('estado', true);
+        $query = Materia::query();
 
         // Buscar por nombre, codigo o area_academica
         if ($request->filled('search')) {

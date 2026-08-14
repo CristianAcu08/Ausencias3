@@ -10,7 +10,7 @@ class SeccionController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Seccion::where('estado', true);
+        $query = Seccion::query();
 
         // Buscar por nombre_seccion o nivel
         if ($request->filled('search')) {

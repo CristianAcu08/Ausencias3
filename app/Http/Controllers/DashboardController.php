@@ -20,6 +20,12 @@ class DashboardController extends Controller
         $activePeriod = PeriodoLectivo::where('estado', true)->first();
         $year = $activePeriod ? $activePeriod->anio : date('Y');
 
+        // Si no hay datos de asistencia para el año del período activo,
+        // pero sí los hay para el año actual, usamos el año actual para mostrar datos.
+        if (!Asistencia::whereYear('fecha', $year)->exists() && Asistencia::whereYear('fecha', date('Y'))->exists()) {
+            $year = date('Y');
+        }
+
         // Contadores
         $totalEstudiantes = Estudiante::where('estado', true)->count();
         $totalSecciones = Seccion::where('estado', true)->count();

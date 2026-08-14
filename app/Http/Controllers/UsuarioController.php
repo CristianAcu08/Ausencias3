@@ -25,7 +25,7 @@ class UsuarioController extends Controller
     {
         $this->checkPermission();
 
-        $query = Usuario::with('rol')->where('estado', true);
+        $query = Usuario::with('rol');
 
         // Buscar por login (nombre_usuario), nombre completo, cédula o correo
         if ($request->filled('search')) {
@@ -96,6 +96,7 @@ class UsuarioController extends Controller
             'correo' => trim($request->correo),
             'telefono' => $request->telefono ? trim($request->telefono) : null,
             'id_rol' => $request->id_rol,
+            'estado' => $request->has('estado') ? true : false,
         ];
 
         if ($request->filled('contrasena')) {

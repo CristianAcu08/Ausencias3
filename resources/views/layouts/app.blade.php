@@ -181,5 +181,24 @@
             });
         </script>
     @endif
+
+    @if($errors->any())
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                let errorHtml = '<ul style="text-align: left; margin: 0; padding-left: 1.5rem; font-size: 0.95rem; line-height: 1.5;">';
+                @foreach($errors->all() as $error)
+                    errorHtml += '<li>' + {!! json_encode($error) !!} + '</li>';
+                @endforeach
+                errorHtml += '</ul>';
+
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Verifique los datos',
+                    html: errorHtml,
+                    confirmButtonColor: 'var(--accent-primary)'
+                });
+            });
+        </script>
+    @endif
 </body>
 </html>
