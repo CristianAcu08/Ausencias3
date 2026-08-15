@@ -14,8 +14,8 @@ use App\Http\Controllers\ProfesorController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\MateriaController;
-
 use App\Http\Controllers\ForgotPasswordController;
+use App\Http\Controllers\PeriodoLectivoController;
 
 Route::get('/', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login']);
@@ -64,6 +64,12 @@ Route::get('/usuarios', [UsuarioController::class, 'index'])->middleware('auth')
 Route::post('/usuarios', [UsuarioController::class, 'store'])->middleware('auth')->name('usuarios.store');
 Route::post('/usuarios/update/{id}', [UsuarioController::class, 'update'])->middleware('auth')->name('usuarios.update');
 Route::post('/usuarios/deactivate/{id}', [UsuarioController::class, 'deactivate'])->middleware('auth')->name('usuarios.deactivate');
+
+Route::get('/periodos', [PeriodoLectivoController::class, 'index'])->middleware('auth')->name('periodos.index');
+Route::post('/periodos', [PeriodoLectivoController::class, 'store'])->middleware('auth')->name('periodos.store');
+Route::post('/periodos/update/{id}', [PeriodoLectivoController::class, 'update'])->middleware('auth')->name('periodos.update');
+Route::post('/periodos/activate/{id}', [PeriodoLectivoController::class, 'activate'])->middleware('auth')->name('periodos.activate');
+Route::post('/periodos/deactivate/{id}', [PeriodoLectivoController::class, 'deactivate'])->middleware('auth')->name('periodos.deactivate');
 
 Route::get('/reportes', [ReporteController::class, 'index'])->middleware('auth')->name('reportes.index');
 Route::get('/reportes/data', [ReporteController::class, 'getData'])->middleware('auth')->name('reportes.data');
