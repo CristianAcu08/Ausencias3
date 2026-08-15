@@ -13,10 +13,12 @@ return new class extends Migration
     {
         Schema::create('asignacion_docente', function (Blueprint $table) {
             $table->id('id_asignacion');
+            $table->unsignedBigInteger('id_usuario');
             $table->unsignedBigInteger('id_materia');
             $table->unsignedBigInteger('id_seccion');
             $table->unsignedBigInteger('id_periodo');
             $table->boolean('estado')->default(true);
+            $table->foreign('id_usuario')->references('id_usuario')->on('usuarios')->onDelete('cascade');
             $table->foreign('id_materia')->references('id_materia')->on('materias')->onDelete('cascade');
             $table->foreign('id_seccion')->references('id_seccion')->on('secciones')->onDelete('cascade');
             $table->foreign('id_periodo')->references('id_periodo')->on('periodo_lectivo')->onDelete('cascade');
