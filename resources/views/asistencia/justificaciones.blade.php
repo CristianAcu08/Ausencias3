@@ -352,12 +352,6 @@ document.addEventListener('DOMContentLoaded', function() {
                         });
                     });
                 });
-                                console.error(e);
-                                alert('Error al procesar la solicitud.');
-                            }
-                        }
-                    });
-                });
             }
 
             // Renderizar Historial Anual
@@ -475,12 +469,6 @@ document.addEventListener('DOMContentLoaded', function() {
                                 }
                             }
                         });
-                    });
-                });
-                                console.error(e);
-                                alert('Error al procesar la solicitud.');
-                            }
-                        }
                     });
                 });
             }
